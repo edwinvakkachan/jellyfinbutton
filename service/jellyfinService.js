@@ -35,6 +35,13 @@ try {
 
   return res.data;
 } catch (error) {
-  console.error(error);
+  if (axios.isAxiosError(error) && error.response?.status === 401) {
+    console.error(
+      "Jellyfin rejected the API key (401). Check API_KEY and create a new key in the Jellyfin dashboard if needed."
+    );
+  } else {
+    console.error("Failed to fetch Jellyfin sessions:", error.message);
+  }
+  throw error;
 }
 }

@@ -33,7 +33,14 @@ export async function monitorJellyfinUsage() {
     return;
   }
 
-  const rawSessions = await getJellyfinSessions();
+  let rawSessions;
+  try {
+    rawSessions = await getJellyfinSessions();
+  } catch {
+    // A failed session request is unknown state, not an empty session list.
+    // Skip this cycle so authentication/network errors cannot trigger shutdown.
+    return;
+  }
 const sessions = Array.isArray(rawSessions) ? rawSessions : [];
 
 if(sessions.length>0){
