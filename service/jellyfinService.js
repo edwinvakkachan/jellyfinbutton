@@ -29,7 +29,7 @@ try {
 
   const res = await axios.get(`${config.JELLYFIN_URL}/Sessions`, {
     headers: {
-      "X-Emby-Token": config.API_KEY,
+      Authorization: `MediaBrowser Token="${config.API_KEY}"`,
     },
   });
 
